@@ -1,0 +1,70 @@
+/* NAVBAR BACKGROUND */
+.navbar-custom {
+  background: rgba(0,0,0,0.85);
+
+  padding: 12px 0;
+}
+
+/* LOGO */
+.navbar-brand .text-warning { color: #ffc107; }
+.navbar-brand .text-primary { color: #0d6efd; }
+
+/* BUTTONS */
+.nav-btn {
+  border-radius: 25px;
+  padding: 8px 22px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+  border: none;
+}
+
+.nav-btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+.nav-btn-outline:hover {
+  background: #fff;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.35);
+}
+
+.nav-btn-primary {
+  background: linear-gradient(145deg, #ffc107, #ffca2c);
+  color: #000;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.nav-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+}
+
+/* ICON BUTTONS */
+.icon-btn {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #555, #222);
+  color: #fff;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+.icon-btn:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+/* BADGES */
+.icon-btn span {
+  font-size: 10px;
+  padding: 2px 5px;
+  background: red;
+  color: #fff;
+  border-radius: 50%;
+}

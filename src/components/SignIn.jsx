@@ -28,7 +28,7 @@ const SignIn = () => {
       data.append("email", email);
       data.append("password", password);
 
-      const response = await axios.post("https://agnes.alwaysdata.net/api/signin", data);
+      const response = await axios.post('http://tarayia.alwaysdata.net/api/signin', data);
 
       setLoading(""); // Stop loading message
 

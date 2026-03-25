@@ -26,7 +26,7 @@ const Mpesa = () => {
       data.append("amount", finalAmount);
       data.append("phone", phone);
 
-      const response = await axios.post("https://agnes.alwaysdata.net/api/mpesa_payment", data);
+      const response = await axios.post('http://tarayia.alwaysdata.net/api/mpesa_payment', data);
       setSuccess("Payment Initiated! Check your phone.");
       setLoading("");
     } catch (error) {

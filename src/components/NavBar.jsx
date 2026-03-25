@@ -1,79 +1,110 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaRegHeart } from "react-icons/fa";
 import { BsCart4 } from "react-icons/bs";
 import { GoSearch } from "react-icons/go";
+import './Navbar.css';
 
-const Navbar = ({ searchTerm, setSearchTerm, selectedCategory, setSelectedCategory, cartCount, wishlistCount }) => {
+const Navbar = ({ searchTerm = "", setSearchTerm, selectedCategory = "All", setSelectedCategory, cartCount = 0, wishlistCount = 0, products = [] }) => {
   const navigate = useNavigate();
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  const filteredSuggestions = products
+    .filter(p => p.product_name?.toLowerCase().includes(searchTerm.toLowerCase()))
+    .slice(0, 5);
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top py-3 shadow-sm">
+    <nav className="navbar navbar-expand-lg navbar-dark sticky-top shadow navbar-custom">
       <div className="container-fluid px-lg-5">
-        {/* --- LOGO --- */}
-        <Link className="navbar-brand fw-bold text-primary fs-3 me-4" to="/">
-          SHO<span className="text-primary">FY</span>
+
+        {/* LOGO */}
+        <Link className="navbar-brand fw-bold fs-3 me-3" to="/">
+          <span className="text-warning">PET</span>
+          <span className="text-primary">STore</span>
         </Link>
 
-        {/* --- NAV LINKS (The ones that were missing) --- */}
-        <div className="collapse navbar-collapse flex-grow-0" id="navbarNav">
-          <ul className="navbar-nav me-auto">
-            <li className="nav-item">
-              <Link className="nav-link text-white px-3" to="/">Home</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link text-white px-3" to="/products">Get Products</Link>
-            </li>
-            <li className="nav-item ms-lg-2">
-              <Link className="btn btn-warning btn-sm fw-bold text-dark px-3" to="/addproducts">
-                Upload Product
-              </Link>
-            </li>
-          </ul>
-        </div>
+        {/* TOGGLER */}
+        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-        {/* --- SEARCH BAR --- */}
-        <div className="d-flex align-items-center flex-grow-1 mx-lg-4 mx-2">
-          <form className="w-100 d-flex" onSubmit={(e) => { e.preventDefault(); navigate('/products'); }}>
-            <input 
-              type="text" 
-              className="form-control" 
-              placeholder="Search..." 
-              value={searchTerm} 
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-            <button className="btn btn-primary" type="submit"><GoSearch /></button>
-          </form>
-        </div>
+        <div className="collapse navbar-collapse justify-content-between" id="navbarNav">
 
-        {/* --- ACTIONS & CATEGORIES --- */}
-        <div className="d-flex align-items-center gap-3">
-          <div className="dropdown">
-            <button className="btn btn-outline-light btn-sm dropdown-toggle border-0" data-bs-toggle="dropdown">
-              {selectedCategory === "All" ? "Categories" : selectedCategory}
-            </button>
-            <ul className="dropdown-menu dropdown-menu-dark">
-              {["All", "Laptops", "Phones", "Tablets","Gaming", "Accessories"].map(cat => (
-                <li key={cat}>
-                  <button className="dropdown-item" onClick={() => { setSelectedCategory(cat); navigate('/products'); }}>
-                    {cat}
-                  </button>
-                </li>
-              ))}
-            </ul>
+          {/* NAV BUTTONS */}
+          <div className="d-flex flex-column flex-lg-row gap-2 mb-3 mb-lg-0">
+            <Link to="/" className="nav-btn nav-btn-outline">Home</Link>
+            <Link to="/products" className="nav-btn nav-btn-outline">Products</Link>
+            <Link to="/addproducts" className="nav-btn nav-btn-primary">Upload</Link>
           </div>
-          
-          <Link to="/signin" className="btn btn-warning rounded-pill text-white fw-bold text-decoration-none btn-sm d-none d-md-block">Sign In</Link>
-          <Link to="/signup" className="btn btn-warning text-white fw-bold btn-sm px-3 rounded-pill">Create Account</Link>
 
-          {/* ICONS */}
-          <div className="d-flex gap-3 ms-2">
-            <Link to="/wishlist" className="text-white position-relative text-decoration-none">
-              <FaRegHeart /><span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style={{fontSize: '0.6rem'}}>{wishlistCount}</span>
-            </Link>
-            <Link to="/cart" className="text-white position-relative text-decoration-none">
-              <BsCart4 /><span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" style={{fontSize: '0.6rem'}}>{cartCount}</span>
-            </Link>
+          {/* SEARCH */}
+          <div className="position-relative w-100 w-lg-50 mx-lg-4 mb-3 mb-lg-0">
+            <form className="d-flex" onSubmit={(e) => { e.preventDefault(); navigate('/products'); setShowSuggestions(false); }}>
+              <input
+                type="text"
+                className="form-control rounded-start-pill"
+                placeholder="Search products..."
+                value={searchTerm}
+                onFocus={() => setShowSuggestions(true)}
+                onChange={(e) => { setSearchTerm && setSearchTerm(e.target.value); setShowSuggestions(true); }}
+              />
+              <button className="btn btn-primary rounded-end-pill" type="submit">
+                <GoSearch />
+              </button>
+            </form>
+
+            {showSuggestions && searchTerm && (
+              <div className="position-absolute bg-dark text-white w-100 mt-1 rounded shadow" style={{ zIndex: 1000 }}>
+                {filteredSuggestions.length > 0 ? (
+                  filteredSuggestions.map((item, index) => (
+                    <div key={index} className="p-2 border-bottom" style={{ cursor: "pointer" }}
+                      onClick={() => { setSearchTerm(item.product_name); setShowSuggestions(false); navigate('/products'); }}>
+                      {item.product_name}
+                    </div>
+                  ))
+                ) : (
+                  <div className="p-2 text-muted">No results found</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* ACTION BUTTONS */}
+          <div className="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+
+            {/* CATEGORY */}
+            <div className="dropdown w-100">
+              <button className="btn btn-outline-info btn-sm dropdown-toggle w-100" data-bs-toggle="dropdown">
+                {selectedCategory === "All" ? "Categories" : selectedCategory}
+              </button>
+              <ul className="dropdown-menu dropdown-menu-dark">
+                {["All", "Dogs", "Cats", "Rabbits", "Guinea Pigs", "Accessories"].map(cat => (
+                  <li key={cat}>
+                    <button className="dropdown-item"
+                      onClick={() => { setSelectedCategory && setSelectedCategory(cat); setSearchTerm && setSearchTerm(""); navigate('/products'); }}>
+                      {cat}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* AUTH */}
+            <Link to="/signin" className="nav-btn nav-btn-outline w-100 fw-bold">Sign In</Link>
+            <Link to="/signup" className="nav-btn nav-btn-primary w-100 fw-bold text-dark">Sign Up</Link>
+
+            {/* ICON BUTTONS */}
+            <div className="d-flex justify-content-center gap-3 mt-2 mt-lg-0">
+              <Link to="/wishlist" className="icon-btn position-relative">
+                <FaRegHeart />
+                <span>{wishlistCount || 0}</span>
+              </Link>
+              <Link to="/cart" className="icon-btn position-relative">
+                <BsCart4 />
+                <span>{cartCount || 0}</span>
+              </Link>
+            </div>
+
           </div>
         </div>
       </div>

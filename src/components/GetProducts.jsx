@@ -11,13 +11,13 @@ const GetProducts = ({ searchTerm, selectedCategory, addToCart, toggleWishlist, 
   const navigate = useNavigate();
   const itemsPerPage = 8;
 
-  const image_url = "https://agnes.alwaysdata.net/static/images/";
+  const image_url = "https://tarayia.alwaysdata.net/static/images/";
 
   const fetchProducts = async () => {
     setLoading("Please wait as we retrieve your products...");
     setError(""); // Reset error before trying
     try {
-      const response = await axios.get("https://agnes.alwaysdata.net/api/getproductdetails");
+      const response = await axios.get("http://tarayia.alwaysdata.net/api/getproductdetails");
       setProducts(response.data);
       setLoading("");
     } catch (err) {

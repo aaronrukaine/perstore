@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import './AddProducts.css';
 
 const AddProducts = () => {
-  // 1. FORM DATA STATES
+  // FORM STATES
   const [name, setName] = useState("");
   const [cost, setCost] = useState("");
   const [desc, setDesc] = useState("");
-  const [category, setCategory] = useState("Laptops"); 
+  const [category, setCategory] = useState("Dogs"); 
   const [file, setFile] = useState(null);
 
-  // 2. FEEDBACK STATES (The labels you wanted)
+  // FEEDBACK STATES
   const [loading, setLoading] = useState("");
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
@@ -20,62 +21,55 @@ const AddProducts = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Clear previous messages
     setError("");
     setSuccess("");
-    setLoading("Please wait as we upload your product to AlwaysData...");
+    setLoading("Please wait as we upload your product...");
 
-    // Create the Envelope
     const formData = new FormData();
     formData.append("product_name", name);
     formData.append("product_cost", cost);
-    // Combine Category and Description
     formData.append("product_description", `[${category}] ${desc}`);
     formData.append("product_photo", file);
 
     try {
-      // Use the URL from your working backend (ensure it matches your Flask route)
-      const response = await axios.post("https://agnes.alwaysdata.net/api/addproducts", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
+      await axios.post("http://tarayia.alwaysdata.net/api/addproducts", formData, {
+        headers: { "Content-Type": "multipart/form-data" }
       });
 
-      setLoading(""); // Stop loading
+      setLoading("");
       setSuccess("Product successfully added to the " + category + " category!");
-      
-      // Optional: Clear form after 2 seconds and navigate
+
       setTimeout(() => {
         navigate('/products');
       }, 2000);
 
     } catch (err) {
-      setLoading(""); // Stop loading
+      setLoading("");
       setError("Upload failed: " + (err.response?.data?.message || err.message));
     }
   };
 
   return (
     <div className="container py-5 mt-5">
-      <div className="card shadow-lg p-4 mx-auto border-0" style={{ maxWidth: '500px' }}>
-        <h3 className="fw-bold mb-4 text-center text-primary">Add New Product</h3>
-        
-        {/* FEEDBACK LABELS SECTION */}
+      <div className="addproduct-card">
+        <h3 className="text-center">Add New Product</h3>
+
+        {/* FEEDBACK MESSAGES */}
         <div className="text-center mb-3">
-          {loading && <p className="text-warning fw-bold">{loading}</p>}
-          {success && <p className="text-success fw-bold">{success}</p>}
-          {error && <p className="text-danger fw-bold">{error}</p>}
+          {loading && <p className="feedback-msg feedback-warning">{loading}</p>}
+          {success && <p className="feedback-msg feedback-success">{success}</p>}
+          {error && <p className="feedback-msg feedback-error">{error}</p>}
         </div>
 
         <form onSubmit={handleSubmit}>
-          {/* CATEGORY SELECTOR */}
+          {/* CATEGORY SELECT */}
           <div className="mb-3">
             <label className="form-label fw-bold small text-muted text-uppercase">Select Category</label>
             <select className="form-select" value={category} onChange={e => setCategory(e.target.value)}>
-              <option value="Laptops">Laptops</option>
-              <option value="Phones">Phones</option>
-              <option value="Tablets">Tablets</option>
-              <option value="Gaming">Gaming</option>
+              <option value="Dogs">Dogs</option>
+              <option value="Cats">Cats</option>
+              <option value="Rabbits">Rabbits</option>
+              <option value="Guinea Pigs">Guinea Pigs</option>
               <option value="Accessories">Accessories</option>
             </select>
           </div>
